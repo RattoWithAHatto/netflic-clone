@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
+/* ------------------------------------------
+   THEME VARIABLES
+------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+  --foreground-muted: #b3b3b3;
+  --netflix-red: #e50914;
+
+  --font-slab: "Roboto Slab", serif;
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
+/* ------------------------------------------
+   BASE RESET
+------------------------------------------- */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* ------------------------------------------
+   TYPOGRAPHY HELPERS
+------------------------------------------- */
+.roboto-slab {
+  font-family: var(--font-slab);
+  font-weight: 700;
+}
+
+/* ------------------------------------------
+   COLOR UTILITIES
+------------------------------------------- */
+.text-netflix { color: var(--netflix-red); }
+.bg-netflix { background-color: var(--netflix-red); }
+.text-muted { color: var(--foreground-muted); }
+
+/* ------------------------------------------
+   BUTTONS
+------------------------------------------- */
+.btn-netflix {
+  background: var(--netflix-red);
+  color: #fff;
+  padding: .75rem 1.25rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 0;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform .18s ease, background .18s ease;
+}
+
+.btn-netflix:hover {
+  background: #f6121d;
+  transform: scale(1.03);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  padding: .6rem 1rem;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.22);
+  transform: scale(1.02);
+}
+
+/* ------------------------------------------
+   PAGE LAYOUT (FIXED)
+------------------------------------------- */
+
+/* Full‑bleed page, no centering cage */
+.page-root {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 400px at 10% 10%, rgba(255,255,255,0.02), transparent),
+    linear-gradient(180deg, #000 0%, #050505 100%);
+  color: var(--foreground);
+  padding-top: 0; /* no gap above banner */
+  overflow-x: hidden;
+}
+
+/* Content area centered but not boxed */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* Remove top padding ONLY for the first container (banner section) */
+.container:first-of-type {
+  padding-top: 0;
+}
+
+/* ------------------------------------------
+   SECTION SPACING
+------------------------------------------- */
+.card-stack {
+  margin-top: 32px;
+}
+
+/* ------------------------------------------
+   HORIZONTAL SCROLL ROWS (Netflix-style)
+------------------------------------------- */
+.row-scroll {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+
+  /* FIX: keep horizontal scroll, allow vertical overflow for hover */
+  overflow-x: auto;
+  overflow-y: visible;
+
+  gap: 12px;
+  padding: 8px 0;
+  scroll-behavior: smooth;
+  width: 100%;
+}
+
+.row-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ------------------------------------------
+   RESPONSIVE
+------------------------------------------- */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 16px;
+    overflow: visible;
+  }
+
+  .card-stack {
+    margin-top: 24px;
+  }
 }

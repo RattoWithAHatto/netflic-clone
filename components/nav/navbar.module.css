@@ -1,0 +1,151 @@
+.navbar {
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.75) 40%,
+    rgba(0, 0, 0, 0.35) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  transition: background 0.3s ease;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: "Roboto Slab", serif;
+  letter-spacing: 1px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLinks li {
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.navLinks li:hover {
+  opacity: 0.7;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+}
+
+.userMenu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.userButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+  line-height: 1;
+}
+
+.userButton:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.username {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.arrowIcon {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+
+.userMenu:hover .arrowIcon {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 120%;
+  right: 0;
+  background-color: #000000;
+  padding: 0.8rem 1rem;
+  display: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+}
+
+.userMenu:hover .dropdown {
+  display: block;
+}
+
+.signOut {
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.signOut:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1.25rem;
+  }
+
+  .logo {
+    font-size: 1.6rem;
+  }
+
+  .navLinks {
+    gap: 1rem;
+  }
+
+  .username {
+    font-size: 0.98rem;
+  }
+
+  .arrowIcon {
+    width: 18px;
+    height: 18px;
+  }
+}
