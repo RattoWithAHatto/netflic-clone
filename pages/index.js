@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Head from "next/head";
 import { SignedIn, SignedOut, RedirectToSignIn } from "@clerk/nextjs";
 
@@ -5,7 +6,20 @@ import NavBar from "@/components/nav/navbar";
 import Banner from "@/components/banner/banner";
 import Card from "@/components/card/card";
 
+// Import movie data
+import disney from "@/lib/disney";
+import discover from "@/lib/discover";
+import newMovies from "@/lib/new";
+
 export default function Home() {
+  const [rewatch, setRewatch] = useState([]);
+
+  // Load dynamic rewatch list from localStorage
+  useEffect(() => {
+    const stored = JSON.parse(localStorage.getItem("rewatch") || "[]");
+    setRewatch(stored);
+  }, []);
+
   return (
     <>
       <SignedIn>
@@ -22,25 +36,21 @@ export default function Home() {
               title="Stranger Things"
               subTitle="Every ending has a beginning."
               imgUrl="https://image.tmdb.org/t/p/original/49WJfeN0moxb9IPfGn8AIqMGskD.jpg"
+              mode="home"
             />
 
             {/* DISNEY – LARGE */}
             <section className="card-stack" aria-label="Disney content">
               <h2 className="text-xl font-semibold mb-2">Disney</h2>
               <div className="row-scroll">
-                {[
-                  "https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg",
-                  "https://image.tmdb.org/t/p/w500/kgwjIb2JDHRhNk13lmSxiClFjVk.jpg",
-                  "https://image.tmdb.org/t/p/w500/teCy1egGQa0y8ULJvlrDHQKnxBL.jpg",
-                  "https://image.tmdb.org/t/p/w500/ym7Kst6a4uodryxqbGOxmewF235.jpg",
-                  "https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",
-                  "https://image.tmdb.org/t/p/w500/2mxS4wUimwlLmI1xp6QW6NSU361.jpg",
-                  "https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
-                  "https://image.tmdb.org/t/p/w500/keIxh0wPr2Ymj0Btjh4gW7JJ89e.jpg",
-                  "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
-                  "https://image.tmdb.org/t/p/w500/5BwqwxMEjeFtdknRV792Svo0K1v.jpg",
-                ].map((url, i) => (
-                  <Card key={i} size="large" imgUrl={url} />
+                {disney.map((movie) => (
+                  <Card
+                    key={movie.id}
+                    id={movie.id}
+                    title={movie.title}
+                    imgUrl={movie.imgUrl}
+                    size="large"
+                  />
                 ))}
               </div>
             </section>
@@ -49,19 +59,14 @@ export default function Home() {
             <section className="card-stack" aria-label="Discover content">
               <h2 className="text-xl font-semibold mb-2">Discover</h2>
               <div className="row-scroll">
-                {[
-                  "https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
-                  "https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
-                  "https://image.tmdb.org/t/p/w500/2uNW4WbgBXL25BAbXGLnLqX71Sw.jpg",
-                  "https://image.tmdb.org/t/p/w500/keIxh0wPr2Ymj0Btjh4gW7JJ89e.jpg",
-                  "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
-                  "https://image.tmdb.org/t/p/w500/5BwqwxMEjeFtdknRV792Svo0K1v.jpg",
-                  "https://image.tmdb.org/t/p/w500/qhb1qOilapbapxWQn9jtRCMwXJF.jpg",
-                  "https://image.tmdb.org/t/p/w500/vBZ0qvaRxqEhZwl6LWmruJqWE8Z.jpg",
-                  "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
-                  "https://image.tmdb.org/t/p/w500/NNxYkU70HPurnNCSiCjYAmacwm.jpg",
-                ].map((url, i) => (
-                  <Card key={i} size="medium" imgUrl={url} />
+                {discover.map((movie) => (
+                  <Card
+                    key={movie.id}
+                    id={movie.id}
+                    title={movie.title}
+                    imgUrl={movie.imgUrl}
+                    size="medium"
+                  />
                 ))}
               </div>
             </section>
@@ -70,40 +75,37 @@ export default function Home() {
             <section className="card-stack" aria-label="New content">
               <h2 className="text-xl font-semibold mb-2">New</h2>
               <div className="row-scroll">
-                {[
-                  "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
-                  "https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
-                  "https://image.tmdb.org/t/p/w500/NNxYkU70HPurnNCSiCjYAmacwm.jpg",
-                  "https://image.tmdb.org/t/p/w500/qhb1qOilapbapxWQn9jtRCMwXJF.jpg",
-                  "https://image.tmdb.org/t/p/w500/vBZ0qvaRxqEhZwl6LWmruJqWE8Z.jpg",
-                  "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
-                  "https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg",
-                  "https://image.tmdb.org/t/p/w500/kgwjIb2JDHRhNk13lmSxiClFjVk.jpg",
-                  "https://image.tmdb.org/t/p/w500/teCy1egGQa0y8ULJvlrDHQKnxBL.jpg",
-                  "https://image.tmdb.org/t/p/w500/ym7Kst6a4uodryxqbGOxmewF235.jpg",
-                ].map((url, i) => (
-                  <Card key={i} size="small" imgUrl={url} />
+                {newMovies.map((movie) => (
+                  <Card
+                    key={movie.id}
+                    id={movie.id}
+                    title={movie.title}
+                    imgUrl={movie.imgUrl}
+                    size="small"
+                  />
                 ))}
               </div>
             </section>
 
-            {/* REWATCH – SMALL */}
+            {/* REWATCH – SMALL (Dynamic) */}
             <section className="card-stack" aria-label="Rewatch content">
               <h2 className="text-xl font-semibold mb-2">Rewatch</h2>
               <div className="row-scroll">
-                {[
-                  "https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg",
-                  "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-                  "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
-                  "https://image.tmdb.org/t/p/w500/c54HpQmuwXjHq2C9wmoACjxoom3.jpg",
-                  "https://image.tmdb.org/t/p/w500/6EiRUJpuoeQPghrs3YNktfnqOVh.jpg",
-                  "https://image.tmdb.org/t/p/w500/hA2ple9q4qnwxp3hKVNhroipsir.jpg",
-                  "https://image.tmdb.org/t/p/w500/2uNW4WbgBXL25BAbXGLnLqX71Sw.jpg",
-                  "https://image.tmdb.org/t/p/w500/keIxh0wPr2Ymj0Btjh4gW7JJ89e.jpg",
-                  "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
-                  "https://image.tmdb.org/t/p/w500/5BwqwxMEjeFtdknRV792Svo0K1v.jpg",
-                ].map((url, i) => (
-                  <Card key={i} size="small" imgUrl={url} />
+                {rewatch.length === 0 && (
+                  <p style={{ color: "#bbb", fontSize: "1rem" }}>
+                    Nothing here yet. Start watching something.
+                  </p>
+                )}
+
+                {rewatch.map((movie) => (
+                  <Card
+                    key={movie.id}
+                    id={movie.id}
+                    title={movie.title}
+                    subTitle={movie.subTitle}
+                    imgUrl={movie.imgUrl}
+                    size="small"
+                  />
                 ))}
               </div>
             </section>

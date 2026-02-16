@@ -27,7 +27,10 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
   box-sizing: border-box;
+
+  /* allow hover animations to escape upward */
   overflow-x: hidden;
+  overflow-y: visible;
 }
 
 *, *::before, *::after {
@@ -86,29 +89,30 @@ html, body {
 }
 
 /* ------------------------------------------
-   PAGE LAYOUT (FIXED)
+   PAGE LAYOUT
 ------------------------------------------- */
-
-/* Full‑bleed page, no centering cage */
 .page-root {
   min-height: 100vh;
   background:
     radial-gradient(1200px 400px at 10% 10%, rgba(255,255,255,0.02), transparent),
     linear-gradient(180deg, #000 0%, #050505 100%);
   color: var(--foreground);
-  padding-top: 0; /* no gap above banner */
-  overflow-x: hidden;
+
+  /* prevent clipping */
+  overflow: visible;
 }
 
-/* Content area centered but not boxed */
 .container {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
   padding: 32px 24px;
+
+  /* prevent clipping */
+  overflow: visible;
+  position: static;
 }
 
-/* Remove top padding ONLY for the first container (banner section) */
 .container:first-of-type {
   padding-top: 0;
 }
@@ -118,6 +122,10 @@ html, body {
 ------------------------------------------- */
 .card-stack {
   margin-top: 32px;
+
+  /* prevent stacking context traps */
+  overflow: visible;
+  position: static;
 }
 
 /* ------------------------------------------
@@ -128,20 +136,35 @@ html, body {
   flex-direction: row;
   flex-wrap: nowrap;
 
-  /* FIX: keep horizontal scroll, allow vertical overflow for hover */
-  overflow-x: auto;
-  overflow-y: visible;
+  overflow-x: auto;      /* horizontal scroll */
+  overflow-y: visible;   /* allow hover expansion */
 
   gap: 12px;
-  padding: 8px 0;
+  padding: 12px 0 48px 0; /* balanced padding */
+
   scroll-behavior: smooth;
   width: 100%;
+
+  position: relative;    /* stacking context for children */
+  z-index: 1;
 }
 
 .row-scroll::-webkit-scrollbar {
   display: none;
 }
 
+.row-scroll > * {
+  position: relative;
+  z-index: 1;
+}
+
+.row-scroll > *:hover {
+  z-index: 9999;
+}
+
+.row-scroll {
+  scroll-snap-type: x mandatory;
+}
 
 /* ------------------------------------------
    RESPONSIVE

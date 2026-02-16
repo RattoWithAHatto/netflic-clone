@@ -6,6 +6,7 @@ const nextConfig = {
   images: {
     domains: [
       "image.tmdb.org",
+      "media.themoviedb.org",
       "images.unsplash.com"
     ],
   },

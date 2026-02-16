@@ -1,20 +1,31 @@
+import Link from "next/link";
 import styles from "./navbar.module.css";
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/nextjs";
 
 const NavBar = () => {
+  const { user, isLoaded } = useUser(); // ← added isLoaded
+
   return (
     <div className={styles.navbar}>
       <div className={styles.left}>
         <h1 className={styles.logo}>NETFLIX</h1>
 
         <ul className={styles.navLinks}>
-          <li>Home</li>
-          <li>My List</li>
+          <li>
+            <Link href="/" className={styles.navLink}>
+              Home
+            </Link>
+          </li>
+
+          <li>
+            <Link href="/my-list" className={styles.navLink}>
+              My List
+            </Link>
+          </li>
         </ul>
       </div>
 
       <div className={styles.right}>
-        {/* When NOT signed in */}
         <SignedOut>
           <div className={styles.authLinks}>
             <a href="/sign-in" className={styles.navLink}>Sign In</a>
@@ -22,9 +33,23 @@ const NavBar = () => {
           </div>
         </SignedOut>
 
-        {/* When signed in */}
         <SignedIn>
-          <UserButton afterSignOutUrl="/sign-in" />
+          {isLoaded && user && (   // ← prevents crash during logout
+            <div className={styles.userSection}>
+              <span className={styles.username}>{user.fullName}</span>
+
+              <UserButton
+                afterSignOutUrl="/sign-in"
+                appearance={{
+                  elements: {
+                    userButtonOuterIdentifier: {
+                      display: "none",
+                    },
+                  },
+                }}
+              />
+            </div>
+          )}
         </SignedIn>
       </div>
     </div>
